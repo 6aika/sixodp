@@ -72,12 +72,7 @@ const backgroundServerStack = new BackgroundServerStack(app, 'backgroundServerSt
     vpc: vpcStack.vpc,
     environment: env.environment,
     fqdn: env.fqdn,
-    domain: env.domain,
-    secretBucketName: 'sixodp-secrets',
-    ckanDatabase: databaseStack.ckanDatabase,
-    wpDatabase: databaseStack.wpDatabase,
-    ckanDatabaseCredentials: databaseStack.ckanDatabaseCredentials,
-    wpDatabaseCredentials: databaseStack.wpDatabaseCredentials,
+    domain: env.domain
 })
 
 const fileSystemStack = new FileSystemStack(app, 'fileSystemStack', {
