@@ -122,9 +122,6 @@ export class WebServerStack extends Stack {
         })
 
 
-        this.webServerAsg.connections.allowTo(props.backgroundServer, aws_ec2.Port.tcp(8983), 'Solr connection from web server')
-        this.webServerAsg.connections.allowTo(props.backgroundServer, aws_ec2.Port.tcp(6379), 'Redis connection from web server')
-
         this.webServerAsg.connections.allowTo(props.ckanDatabase, aws_ec2.Port.tcp(5432), 'web server to ckan postgres')
         this.webServerAsg.connections.allowTo(props.wpDatabase, aws_ec2.Port.tcp(3306), 'web server to wp mysql')
 

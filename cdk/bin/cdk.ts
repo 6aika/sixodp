@@ -63,23 +63,6 @@ const databaseStack = new DatabaseStack(app, 'databaseStack', {
 })
 
 
-
-const backgroundServerStack = new BackgroundServerStack(app, 'backgroundServerStack', {
-    env: {
-        account: stackProps.account,
-        region: stackProps.region
-    },
-    vpc: vpcStack.vpc,
-    environment: env.environment,
-    fqdn: env.fqdn,
-    domain: env.domain,
-    secretBucketName: 'sixodp-secrets',
-    ckanDatabase: databaseStack.ckanDatabase,
-    wpDatabase: databaseStack.wpDatabase,
-    ckanDatabaseCredentials: databaseStack.ckanDatabaseCredentials,
-    wpDatabaseCredentials: databaseStack.wpDatabaseCredentials,
-})
-
 const fileSystemStack = new FileSystemStack(app, 'fileSystemStack', {
     env: {
         account: stackProps.account,
@@ -108,7 +91,6 @@ const webServerStack = new WebServerStack(app, 'webServerStack', {
     wpDatabaseCredentials: databaseStack.wpDatabaseCredentials,
     minWebServerCapacity: 1,
     maxWebServerCapacity: 1,
-    backgroundServer: backgroundServerStack.backgroundServer,
     fileSystem: fileSystemStack.fileSystem
 })
 

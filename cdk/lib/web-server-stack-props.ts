@@ -9,6 +9,5 @@ export interface WebServerStackProps extends NetworkStackProps {
     wpDatabaseCredentials: aws_secretsmanager.ISecret,
     minWebServerCapacity: number,
     maxWebServerCapacity: number,
-    backgroundServer: aws_ec2.IInstance,
     fileSystem: aws_efs.FileSystem
 }
