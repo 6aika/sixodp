@@ -84,6 +84,11 @@ server {
 
   # file upload size in megabytes
   client_max_body_size {{ nginx_max_resource_size }}m;
+
+  # various redirects from old ckan
+  location ~ /data(/fi|/en_GB|/sv)?/dataset {
+    return 302 https://avoindata.suomi.fi$request_uri;
+  }
 }
 
 # Redirect unknown hostnames to primary hostname
